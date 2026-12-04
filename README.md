@@ -45,6 +45,7 @@
 <a href="https://github.com/nourddinak/sonixy"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=sonixy&theme=github_dark&hide_border=true" /></a>
 <a href="https://github.com/nourddinak/DevToggle"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=DevToggle&theme=github_dark&hide_border=true" /></a>
 <a href="https://github.com/nourddinak/Gitnova"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=Gitnova&theme=github_dark&hide_border=true" /></a>
+<a href="https://github.com/nourddinak/BandLock"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=BandLock&theme=github_dark&hide_border=true" /></a>
 
 | Project | What it is | Get it |
 | :--- | :--- | :--- |
@@ -52,6 +53,7 @@
 | 🎶 **Sonixy** | Free music downloader & offline player for Android and Windows | [Releases](https://github.com/nourddinak/sonixy/releases/latest) |
 | ⚙️ **DevToggle** | Toggle Developer Options & ADB from Quick Settings, no root (Shizuku) | [Repo](https://github.com/nourddinak/DevToggle) |
 | 🤖 **GitNova** | AI-powered Git & GitHub CLI | [Repo](https://github.com/nourddinak/Gitnova) |
+| 📶 **BandLock** | Keep Android on fast 5 GHz / 6 GHz Wi-Fi with smart roaming and automatic fallback — no root, no ads | [Website](https://bandlock.bridgeapi.top/) · [Repo](https://github.com/nourddinak/BandLock) · [Stars](https://github.com/nourddinak/BandLock/stargazers) |
 
 </div>
 
