@@ -1,6 +1,5 @@
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:14532d,100:D7FF3A&height=220&section=header&text=NOUREDDINE&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Android%20%7C%20Full-Stack%20%7C%20AI%20Tools&descAlignY=58&descSize=20" width="100%"/>
-<img src="https://github-profile-trophy.vercel.app/?username=nourddinak&theme=darkhub&no-frame=true&column=7&margin-w=8"/>
 </div>
 
 <div align="center">
@@ -72,8 +71,6 @@
 <a href="https://github.com/nourddinak/auto-clicker-extension"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=auto-clicker-extension&theme=github_dark&hide_border=true"/></a>
 <br/>
 <img src="https://skillicons.dev/icons?i=kotlin,android,ts,js,react,nextjs,nodejs,python,go,docker,linux&perline=11"/>
-<br/>
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=nourddinak&theme=github-compact&hide_border=true&area=true" width="100%"/>
 </div>
 
 ## 💻 Tech stack
