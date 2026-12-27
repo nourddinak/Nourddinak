@@ -1,17 +1,17 @@
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:14532d,100:D7FF3A&height=220&section=header&text=NOUREDDINE&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Android%20%7C%20Full-Stack%20%7C%20AI%20Tools&descAlignY=58&descSize=20" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:581c87,100:A855F7&height=220&section=header&text=NOUREDDINE&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Android%20%7C%20Full-Stack%20%7C%20AI%20Tools&descAlignY=58&descSize=20" width="100%"/>
 </div>
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&pause=1000&color=D7FF3A&center=true&vCenter=true&width=600&lines=Hi%2C+I'm+Noureddine+%F0%9F%91%8B;Android+%26+full-stack+developer;I+build+apps+people+actually+use;Music+%E2%80%A2+AI+%E2%80%A2+Trading+%E2%80%A2+Football" alt="Typing intro" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&pause=1000&color=A855F7&center=true&vCenter=true&width=600&lines=Hi%2C+I'm+Noureddine+%F0%9F%91%8B;Android+%26+full-stack+developer;I+build+apps+people+actually+use;Music+%E2%80%A2+AI+%E2%80%A2+Trading+%E2%80%A2+Football" alt="Typing intro" />
 
 <p>
-  <a href="https://nourddinak.top"><img src="https://img.shields.io/badge/Portfolio-nourddinak.top-D7FF3A?style=for-the-badge&logo=googlechrome&logoColor=black" /></a>
+  <a href="https://nourddinak.top"><img src="https://img.shields.io/badge/Portfolio-nourddinak.top-A855F7?style=for-the-badge&logo=googlechrome&logoColor=black" /></a>
   <a href="https://instagram.com/Nourddinak"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
   <a href="https://linkedin.com/in/Nourddinak"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="https://github.com/nourddinak?tab=followers"><img src="https://img.shields.io/github/followers/nourddinak?label=Followers&style=for-the-badge&logo=github&color=181717" /></a>
-  <img src="https://komarev.com/ghpvc/?username=nourddinak&label=Profile+views&color=D7FF3A&style=for-the-badge" />
+  <img src="https://komarev.com/ghpvc/?username=nourddinak&label=Profile+views&color=A855F7&style=for-the-badge" />
 </p>
 
 </div>
@@ -134,6 +134,6 @@ If my apps help you, you can buy me a coffee ☕
 
 <a href="https://paypal.me/nourddinader"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" /></a>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:D7FF3A&height=110&section=footer" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:A855F7&height=110&section=footer" />
 
 </div>
