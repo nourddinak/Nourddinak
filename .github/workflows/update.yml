@@ -1,0 +1,45 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  issues:
+    types: [opened]
+  push:
+    branches: [main]
+    paths: [update.py, README.md, "art/**", .github/workflows/update.yml]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  update:
+    if: "github.event_name != 'issues' || startsWith(github.event.issue.title, 'Vote: ')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: update-profile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # a queued run must start from the newest commit, or its push fails
+      - run: python3 update.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if anything changed
+        run: |
+          git add README.md assets data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update live data"
+          git push
+      - name: Close vote issues, closed ones still count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue list --state open --limit 100 --json number,title --jq '.[] | select(.title | startswith("Vote: ")) | .number' |
+          while read -r number; do
+            gh issue close "$number" --comment "Thanks for voting! It shows up on the profile in a few minutes."
+          done

@@ -1,139 +1,67 @@
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:581c87,100:A855F7&height=220&section=header&text=NOUREDDINE&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Android%20%7C%20Full-Stack%20%7C%20AI%20Tools&descAlignY=58&descSize=20" width="100%"/>
-</div>
+<a href="https://nourddinak.top"><img src="assets/hero.svg" width="100%" alt="Noureddine Aderak. I build apps people actually use."></a>
 
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&pause=1000&color=A855F7&center=true&vCenter=true&width=600&lines=Hi%2C+I'm+Noureddine+%F0%9F%91%8B;Android+%26+full-stack+developer;I+build+apps+people+actually+use;Music+%E2%80%A2+AI+%E2%80%A2+Trading+%E2%80%A2+Football" alt="Typing intro" />
-
-<p>
-  <a href="https://nourddinak.top"><img src="https://img.shields.io/badge/Portfolio-nourddinak.top-A855F7?style=for-the-badge&logo=googlechrome&logoColor=black" /></a>
-  <a href="https://instagram.com/Nourddinak"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
-  <a href="https://linkedin.com/in/Nourddinak"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://github.com/nourddinak?tab=followers"><img src="https://img.shields.io/github/followers/nourddinak?label=Followers&style=for-the-badge&logo=github&color=181717" /></a>
-  <img src="https://komarev.com/ghpvc/?username=nourddinak&label=Profile+views&color=A855F7&style=for-the-badge" />
+<p align="center">
+<a href="https://nourddinak.top"><img src="assets/link-portfolio.svg" height="44" alt="Portfolio"></a>
+<a href="https://linkedin.com/in/Nourddinak"><img src="assets/link-linkedin.svg" height="44" alt="LinkedIn"></a>
+<a href="https://instagram.com/Nourddinak"><img src="assets/link-instagram.svg" height="44" alt="Instagram"></a>
+<a href="https://x.com/nourddinak"><img src="assets/link-x.svg" height="44" alt="X"></a>
+<a href="https://paypal.me/nourddinader"><img src="assets/link-support.svg" height="44" alt="Support me on PayPal"></a>
 </p>
 
-</div>
+<p align="center">
+<a href="https://presence.bridgeapi.top/@hope"><img src="https://presence.bridgeapi.top/@hope/card.svg?style=pill" alt="What I'm listening to right now"></a><br>
+<sub>What I'm listening to right now, live from my phone with <a href="https://play.google.com/store/apps/details?id=com.openapps.playpresence">PlayPresence</a></sub>
+</p>
 
----
+<h2 align="center">Things I've built</h2>
 
-## 💫 About me
+<a href="https://github.com/nourddinak/BandLock"><img src="assets/BandLock.svg" width="100%" alt="BandLock: lock your Android phone to fast Wi-Fi, network by network. No root."></a>
 
-<img align="right" width="400" src="https://github-stats-extended.vercel.app/api?username=Nourddinak&theme=github_dark&hide_border=true&show_icons=true&include_all_commits=true&count_private=true" />
+<a href="https://github.com/nourddinak/BandLock/releases/latest"><img src="assets/downloads.svg" width="100%" alt="BandLock downloads over time"></a>
 
-- 🚀 I build **Android apps, backends and tools**, from the phone to the server
-- 🎵 Creator of **[PlayPresence](https://github.com/nourddinak/playpresence)** and **[Sonixy](https://github.com/nourddinak/sonixy)**
-- 🤖 Fascinated by **AI**, always learning something new
-- 📈 Into **trading**
-- ⚽ Huge **football** fan · 🎮 gamer · 🎶 music is a big part of my life
-- ⵣ ⴰⵢⴻⵏ ⵉⴳⴻⵔⵔⵣⴻⵏ ⴷ Rebbi
+<p align="center">
+<a href="https://github.com/nourddinak/sonixy"><img src="assets/sonixy.svg" width="410" alt="Sonixy: download music and play it offline, with synced lyrics."></a>
+<a href="https://play.google.com/store/apps/details?id=com.openapps.playpresence"><img src="assets/playpresence.svg" width="410" alt="PlayPresence: show what you're listening to, live, anywhere."></a>
+<a href="https://github.com/nourddinak/DevToggle"><img src="assets/DevToggle.svg" width="410" alt="DevToggle: debug switches in your Quick Settings. No root."></a>
+<a href="https://play.google.com/store/apps/details?id=com.cutnet.openapps"><img src="assets/CutNet.svg" width="410" alt="CutNet: cut any Android app off the internet in one tap."></a>
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.Gallerya"><img src="assets/gallerya.svg" width="410" alt="Gallerya: a private, offline gallery for photos and videos."></a>
+<a href="https://nourddinak.github.io/worldwide-3d-map/"><img src="assets/worldwide-3d-map.svg" width="410" alt="Worldwide 3D map: the whole planet in 3D, in your browser."></a>
+<a href="https://github.com/nourddinak/auto-clicker-extension"><img src="assets/auto-clicker-extension.svg" width="410" alt="Auto clicker: record clicks in Chrome, then replay them."></a>
+<a href="https://github.com/nourddinak/Gitnova"><img src="assets/Gitnova.svg" width="410" alt="GitNova: run Git and GitHub in plain English."></a>
+<a href="https://github.com/nourddinak/audio-to-mp3-whatsapp-web"><img src="assets/audio-to-mp3-whatsapp-web.svg" width="410" alt="Voice to MP3: save WhatsApp Web voice messages, fully offline."></a>
+<a href="https://bridgeapi.top"><img src="assets/bridgeapi.svg" width="410" alt="BridgeAPI: the backend that keeps my apps running."></a>
+<a href="https://github.com/nourddinak/crashdash"><img src="assets/crashdash.svg" width="410" alt="CrashDash: your own private crash dashboard for Android."></a>
+<a href="https://github.com/nourddinak/fleetwatch"><img src="assets/fleetwatch.svg" width="410" alt="Fleetwatch: watch and control every app on your servers."></a>
+</p>
 
-<br clear="right" />
+<h2 align="center">What should I build next?</h2>
 
-## 🎧 Listening right now
+<p align="center">Pick one and press Create on the next page. Your vote shows up here in a few minutes.</p>
 
-<div align="center">
+<p align="center">
+<a href="https://github.com/nourddinak/Nourddinak/issues/new?title=Vote%3A%20More%20BandLock&body=Just%20press%20Create.%20Your%20vote%20shows%20up%20on%20my%20profile%20in%20a%20few%20minutes.%20To%20change%20it%2C%20vote%20again."><img src="assets/vote-bandlock.svg" width="410" alt="Vote: More BandLock"></a>
+<a href="https://github.com/nourddinak/Nourddinak/issues/new?title=Vote%3A%20More%20Sonixy&body=Just%20press%20Create.%20Your%20vote%20shows%20up%20on%20my%20profile%20in%20a%20few%20minutes.%20To%20change%20it%2C%20vote%20again."><img src="assets/vote-sonixy.svg" width="410" alt="Vote: More Sonixy"></a>
+<a href="https://github.com/nourddinak/Nourddinak/issues/new?title=Vote%3A%20More%20PlayPresence&body=Just%20press%20Create.%20Your%20vote%20shows%20up%20on%20my%20profile%20in%20a%20few%20minutes.%20To%20change%20it%2C%20vote%20again."><img src="assets/vote-playpresence.svg" width="410" alt="Vote: More PlayPresence"></a>
+<a href="https://github.com/nourddinak/Nourddinak/issues/new?title=Vote%3A%20A%20brand%20new%20app&body=Just%20press%20Create.%20Your%20vote%20shows%20up%20on%20my%20profile%20in%20a%20few%20minutes.%20To%20change%20it%2C%20vote%20again."><img src="assets/vote-new.svg" width="410" alt="Vote: A brand new app"></a>
+</p>
 
-[![Now playing on PlayPresence](https://presence.bridgeapi.top/@hope/card.svg?style=pill)](https://presence.bridgeapi.top/@hope)
+<h2 align="center">Newest stars</h2>
 
-<sub>Live from my phone with <a href="https://play.google.com/store/apps/details?id=com.openapps.playpresence">PlayPresence</a> · <a href="https://github.com/nourddinak/playpresence">get your own card</a></sub>
+<img src="assets/stars.svg" width="100%" alt="The latest people to star my projects">
 
-</div>
+<h2 align="center">My year on GitHub</h2>
 
-## 🚀 Featured projects
+<img src="assets/activity.svg" width="100%" alt="My contributions over the last year, with my stars and merged pull requests">
 
-<div align="center">
+<p align="center">
+<img src="assets/streak.svg" width="410" alt="My current and longest streak">
+<img src="assets/best-day.svg" width="410" alt="My best day of the year">
+<img src="assets/shipped.svg" width="410" alt="The newest releases of my projects">
+<img src="assets/languages.svg" width="410" alt="The languages in my public code">
+</p>
 
-<a href="https://github.com/nourddinak/playpresence"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=playpresence&theme=github_dark&hide_border=true" /></a>
-<a href="https://github.com/nourddinak/sonixy"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=sonixy&theme=github_dark&hide_border=true" /></a>
-<a href="https://github.com/nourddinak/DevToggle"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=DevToggle&theme=github_dark&hide_border=true" /></a>
-<a href="https://github.com/nourddinak/Gitnova"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=Gitnova&theme=github_dark&hide_border=true" /></a>
-<a href="https://github.com/nourddinak/BandLock"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=BandLock&theme=github_dark&hide_border=true" /></a>
+<p align="center">My code is in <!--merges--><a href="https://github.com/timschneeb/awesome-shizuku">timschneeb/awesome-shizuku</a>, <a href="https://github.com/mxsm/rocketmq-rust">mxsm/rocketmq-rust</a>, <a href="https://github.com/lrvx/lrvx">lrvx/lrvx</a>, <a href="https://github.com/argon-lab/argon">argon-lab/argon</a>, <a href="https://github.com/Chrilleweb/dotenv-diff">Chrilleweb/dotenv-diff</a><!--/merges--></p>
 
-| Project | What it is | Get it |
-| :--- | :--- | :--- |
-| 🎵 **PlayPresence** | Share what you're listening to, live, on your profile, website and stream | [Google Play](https://play.google.com/store/apps/details?id=com.openapps.playpresence) |
-| 🎶 **Sonixy** | Free music downloader & offline player for Android and Windows | [Releases](https://github.com/nourddinak/sonixy/releases/latest) |
-| ⚙️ **DevToggle** | Toggle Developer Options & ADB from Quick Settings, no root (Shizuku) | [Repo](https://github.com/nourddinak/DevToggle) |
-| 🤖 **GitNova** | AI-powered Git & GitHub CLI | [Repo](https://github.com/nourddinak/Gitnova) |
-| 📶 **BandLock** | Keep Android on fast 5 GHz / 6 GHz Wi-Fi with smart roaming and automatic fallback — no root, no ads | [Website](https://bandlock.bridgeapi.top/) · [Repo](https://github.com/nourddinak/BandLock) · [Stars](https://github.com/nourddinak/BandLock/stargazers) |
+<h2 align="center">What I build with</h2>
 
-</div>
-
-
-## 🌍 More shipped
-
-<div align="center">
-<a href="https://github.com/nourddinak/worldwide-3d-map"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=worldwide-3d-map&theme=github_dark&hide_border=true"/></a>
-<a href="https://github.com/nourddinak/CutNet"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=CutNet&theme=github_dark&hide_border=true"/></a>
-<a href="https://github.com/nourddinak/audio-to-mp3-whatsapp-web"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=audio-to-mp3-whatsapp-web&theme=github_dark&hide_border=true"/></a>
-<a href="https://github.com/nourddinak/auto-clicker-extension"><img width="49%" src="https://github-stats-extended.vercel.app/api/pin?username=nourddinak&repo=auto-clicker-extension&theme=github_dark&hide_border=true"/></a>
-<br/>
-<img src="https://skillicons.dev/icons?i=kotlin,android,ts,js,react,nextjs,nodejs,python,go,docker,linux&perline=11"/>
-</div>
-
-## 💻 Tech stack
-
-<div align="center">
-
-**Mobile**<br/>
-<img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" />
-<img src="https://img.shields.io/badge/Jetpack_Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" />
-<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-
-**Backend**<br/>
-<img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
-<img src="https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=FFDD54" />
-<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
-<img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" />
-
-**Web**<br/>
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-
-**Infra & tools**<br/>
-<img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
-<img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" />
-<img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" />
-<img src="https://img.shields.io/badge/Caddy-1F88C0?style=for-the-badge&logo=caddy&logoColor=white" />
-<img src="https://img.shields.io/badge/PythonAnywhere-2F9FD7?style=for-the-badge&logo=pythonanywhere&logoColor=151515" />
-
-</div>
-
-## 📊 GitHub stats
-
-<div align="center">
-
-<img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Nourddinak&theme=github_dark" />
-
-<img height="175" src="https://github-readme-streak-stats-eight.vercel.app/?user=Nourddinak&theme=github-dark-blue&hide_border=true" />
-<img height="175" src="https://github-stats-extended.vercel.app/api/top-langs?username=Nourddinak&theme=github_dark&hide_border=true&layout=compact&langs_count=8" />
-
-<img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Nourddinak&theme=github_dark" />
-<img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Nourddinak&theme=github_dark" />
-<img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Nourddinak&theme=github_dark&utcOffset=1" />
-
-### ✍️ Random dev quote
-
-<img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" />
-
-</div>
-
----
-
-<div align="center">
-
-### 💰 Support my work
-
-If my apps help you, you can buy me a coffee ☕
-
-<a href="https://paypal.me/nourddinader"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" /></a>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:A855F7&height=110&section=footer" />
-
-</div>
+<img src="assets/stack.svg" width="100%" alt="Kotlin, Android, Jetpack Compose, TypeScript, JavaScript, React, Next.js, Node.js, Go, Python, Flask, SQLite, Docker, Linux, Cloudflare and GitHub Actions">
