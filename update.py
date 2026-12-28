@@ -55,7 +55,6 @@ def graphql(query):
 def fetch():
     repos = "".join(
         f'r{i}:repository(owner:"{USER}",name:"{repo}"){{stargazerCount latestRelease{{tagName}}'
-        " stargazers(last:7,orderBy:{field:STARRED_AT,direction:ASC}){edges{starredAt node{login avatarUrl(size:120)}}}"
        
         " releases(first:100){nodes{tagName publishedAt releaseAssets(first:30){nodes{name downloadCount}}}}}"
         for i, repo in enumerate(REPOS))
@@ -71,17 +70,25 @@ def fetch():
     return data["user"], data["merged"]["issueCount"], {repo: data[f"r{i}"] for i, repo in enumerate(REPOS)}
 
 
-def star_dates(repo):
-    # shortcut: 100 stars per request, sample pages instead once a repo passes about 5,000 stars
-    dates, after = [], ""
-    while True:
-        page = graphql(f"""{{repository(owner:"{USER}",name:"{repo}"){{stargazers(first:100{after},
-          orderBy:{{field:STARRED_AT,direction:ASC}}){{pageInfo{{hasNextPage endCursor}} edges{{starredAt}}}}}}}}""")
-        page = page["repository"]["stargazers"]
-        dates += [datetime.fromisoformat(e["starredAt"].replace("Z", "+00:00")) for e in page["edges"]]
-        if not page["pageInfo"]["hasNextPage"]:
-            return dates
-        after = f',after:"{page["pageInfo"]["endCursor"]}"'
+def new_stars(saved):
+    """Add new stars from the public activity feed. The workflow's login may not read stargazer lists."""
+    for repo in REPOS:
+        people = {person[1]: person for person in saved["people"].get(repo, [])}
+        try:
+            request = urllib.request.Request(
+                f"https://api.github.com/repos/{USER}/{repo}/events?per_page=100",
+                headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "User-Agent": "profile-readme"})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                events = json.load(response)
+        except OSError as error:
+            print(f"Star feed failed for {repo}: {error}")
+            events = []
+        for event in reversed(events):
+            login = event["actor"]["login"]
+            if event["type"] == "WatchEvent" and event["created_at"] > saved["since"] and login.lower() != USER:
+                people[login] = [event["created_at"], login, event["actor"]["avatar_url"].rstrip("?") + "?s=120"]
+        saved["people"][repo] = sorted(people.values())[-7:]
+    return saved
 
 
 def votes():
@@ -189,9 +196,10 @@ def hero(total):
 
 
 def bandlock(repo, stars):
-    first, last = stars[0], stars[-1]
-    span = (last - first).total_seconds() or 1
-    points = [(44 + 470 * (d - first).total_seconds() / span, 392 - 82 * (i + 1) / len(stars)) for i, d in enumerate(stars)]
+    history = sorted((date.fromisoformat(day), n) for day, n in stars.items())
+    first, span = history[0][0], (history[-1][0] - history[0][0]).days or 1
+    most = max(n for _, n in history) or 1
+    points = [(44 + 470 * (d - first).days / span, 392 - 82 * n / most) for d, n in history]
     line = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in points)
     count = downloads(repo)
     version = html.escape(repo["latestRelease"]["tagName"]) if repo["latestRelease"] else ""
@@ -203,7 +211,7 @@ def bandlock(repo, stars):
 <text x="44" y="150" font-size="24">Lock your phone to fast Wi-Fi,</text><text x="44" y="182" font-size="24">network by network. No root.</text>
 <text class="b" x="42" y="258" font-size="58" letter-spacing="-2">{count:,}</text><text x="44" y="288" font-size="22">downloads</text>
 <path d="{line}L514 420L44 420z" fill="url(#area)"/><path d="{line}" fill="none" stroke="#7fb0ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="514" cy="310" r="6" fill="#fff"/><text x="500" y="292" text-anchor="end" font-size="22"><tspan class="b">{repo['stargazerCount']:,}</tspan> stars</text>
+<circle cx="{points[-1][0]:.1f}" cy="{points[-1][1]:.1f}" r="6" fill="#fff"/><text x="500" y="292" text-anchor="end" font-size="22"><tspan class="b">{repo['stargazerCount']:,}</tspan> stars</text>
 {phone('BandLock', 566, 52, 212, 2.05, 5)}""")
 
 
@@ -300,12 +308,14 @@ def best_day_card(days):
     return small_card(f"{count:,}", f"contributions on {short(day)}, my best day", "#46d78a")
 
 
-def log_downloads(count):
-    """GitHub keeps no download history, so save one number per day."""
-    path = ROOT / "data/BandLock-downloads.json"
-    history = json.loads(path.read_text()) if path.exists() else {}
-    history[datetime.now(timezone.utc).date().isoformat()] = count
-    return path, history
+def saved(name):
+    path = ROOT / f"data/{name}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def log_today(name, count):
+    """GitHub keeps no history of these numbers, so save one per day."""
+    return {**saved(name), datetime.now(timezone.utc).date().isoformat(): count}
 
 
 def downloads_chart(history):
@@ -342,10 +352,9 @@ def avatar(url):
     return f"data:image/{kind};base64,{base64.b64encode(raw).decode()}"
 
 
-def latest_stars(repos):
+def latest_stars(people_by_repo):
     """Six people: the newest on each project first, then the newest overall. Nobody shows twice."""
-    stars = sorted(((e["starredAt"], repo, e["node"]["login"], e["node"]["avatarUrl"]) for repo, data in repos.items()
-                    for e in data["stargazers"]["edges"] if e["node"]["login"].lower() != USER), reverse=True)
+    stars = sorted(((when, repo, login, url) for repo, people in people_by_repo.items() for when, login, url in people), reverse=True)
     first = list({star[1]: star for star in reversed(stars)}.values())
     people = {}
     for star in sorted(first, reverse=True) + stars:
@@ -439,19 +448,23 @@ def main():
     user, merged, repos = fetch()
     calendar = user["contributionsCollection"]["contributionCalendar"]
     days = [(date.fromisoformat(d["date"]), d["contributionCount"]) for w in calendar["weeks"] for d in w["contributionDays"]]
-    history_path, history = log_downloads(downloads(repos["BandLock"]))
+    history = {
+        "BandLock-downloads": log_today("BandLock-downloads", downloads(repos["BandLock"])),
+        "BandLock-stars": log_today("BandLock-stars", repos["BandLock"]["stargazerCount"]),
+        "new-stars": new_stars(saved("new-stars")),
+    }
     rated = ratings()
     projects = outside_projects(user["pullRequests"]["nodes"])
     files = {
         "hero": hero(sum(map(downloads, repos.values()))),
-        "BandLock": bandlock(repos["BandLock"], star_dates("BandLock")),
+        "BandLock": bandlock(repos["BandLock"], history["BandLock-stars"]),
         "activity": activity(calendar,
                              sum(r["stargazerCount"] for r in user["repositories"]["nodes"]),
                              merged),
-        "downloads": downloads_chart(history),
+        "downloads": downloads_chart(history["BandLock-downloads"]),
         "streak": streak_card(days),
         "best-day": best_day_card(days),
-        "stars": stars_card(latest_stars(repos)),
+        "stars": stars_card(latest_stars(history["new-stars"]["people"])),
         **vote_cards(votes()),
         "shipped": shipped(repos),
         "languages": languages(user["repositories"]["nodes"]),
@@ -459,8 +472,8 @@ def main():
     }
     readme = fill((ROOT / "README.md").read_text(encoding="utf-8"), "merges", project_links(projects))
     # write only once everything above has worked
-    history_path.parent.mkdir(exist_ok=True)
-    history_path.write_text(json.dumps(history, indent=0) + "\n", encoding="utf-8", newline="\n")
+    for name, numbers in history.items():
+        (ROOT / f"data/{name}.json").write_text(json.dumps(numbers, indent=0) + "\n", encoding="utf-8", newline="\n")
     for name, text in files.items():
         (ROOT / f"assets/{name}.svg").write_text(text, encoding="utf-8", newline="\n")
     (ROOT / "README.md").write_text(readme, encoding="utf-8", newline="\n")

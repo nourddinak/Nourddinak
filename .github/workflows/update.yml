@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 5
     concurrency: update-profile
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main # a queued run must start from the newest commit, or its push fails
       - run: python3 update.py
