@@ -54,6 +54,8 @@
 <p align="center">
 <img src="assets/streak.svg" width="410" alt="My current and longest streak">
 <img src="assets/best-day.svg" width="410" alt="My best day of the year">
+<img src="assets/solved.svg" width="410" alt="How many bugs and ideas from users I have solved">
+<img src="assets/reply.svg" width="410" alt="How fast I usually reply to users">
 <img src="assets/shipped.svg" width="410" alt="The newest releases of my projects">
 <img src="assets/languages.svg" width="410" alt="The languages in my public code">
 </p>

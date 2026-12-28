@@ -1,4 +1,4 @@
-"""Draws the live cards in assets/, logs downloads in data/ and refreshes the project links in README.md.
+"""Draws the live cards in assets/, keeps star history in data/ and refreshes the project links in README.md.
 
 Run: GITHUB_TOKEN=$(gh auth token) python update.py
 """
@@ -10,6 +10,7 @@ import re
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
+from statistics import median
 
 USER = "nourddinak"
 ROOT = Path(__file__).parent
@@ -78,6 +79,36 @@ def outside_repos():
         if not page["pageInfo"]["hasNextPage"]:
             return [r for r in repos if not r["isPrivate"] and r["owner"]["login"].lower() != USER]
         after = f',after:"{page["pageInfo"]["endCursor"]}"'
+
+
+def user_issues():
+    """Every issue other people opened on the projects shown here."""
+    issues = []
+    for repo in REPOS:
+        after = ""
+        while True:
+            page = graphql(f"""{{repository(owner:"{USER}",name:"{repo}"){{issues(first:50{after}){{pageInfo{{hasNextPage endCursor}}
+              nodes{{createdAt closedAt stateReason author{{login __typename}} comments(first:50){{nodes{{createdAt author{{login}}}}}}}}}}}}}}""")
+            page = page["repository"]["issues"]
+            issues += [i for i in page["nodes"] if login(i) != USER and (i["author"] or {}).get("__typename") != "Bot"]
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            after = f',after:"{page["pageInfo"]["endCursor"]}"'
+    return issues
+
+
+def login(post):
+    return (post["author"] or {}).get("login", "").lower()  # deleted accounts have no author
+
+
+def reply_hours(issues, now):
+    """The middle wait for my first answer. An issue without one counts as waiting until it closed, or until now."""
+    waits = []
+    for issue in issues:
+        replies = [c["createdAt"] for c in issue["comments"]["nodes"] if login(c) == USER]
+        end = min(replies) if replies else issue["closedAt"]
+        waits.append((datetime.fromisoformat(end) if end else now) - datetime.fromisoformat(issue["createdAt"]))
+    return median(waits).total_seconds() / 3600 if waits else 0
 
 
 def new_stars(saved):
@@ -318,6 +349,17 @@ def best_day_card(days):
     return small_card(f"{count:,}", f"contributions on {short(day)}, my best day", "#46d78a")
 
 
+def solved_card(issues):
+    solved = sum(i["stateReason"] == "COMPLETED" for i in issues)
+    return small_card(f"{solved:,} solved", f"bugs and ideas from users, out of {len(issues):,}", "#4d90ff")
+
+
+def reply_card(issues):
+    hours = reply_hours(issues, datetime.now(timezone.utc))
+    value = plural(round(hours / 24), "day") if hours >= 48 else plural(max(1, round(hours)), "hour")
+    return small_card(value, "is my usual time to reply to users", "#b06bff")
+
+
 def saved(name):
     path = ROOT / f"data/{name}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -427,7 +469,12 @@ def fill(readme, key, text):
 def main():
     assert [level(n) for n in (0, 1, 3, 7, 16)] == [0, 1, 2, 3, 4]
     assert streaks([(0, 1), (0, 1), (0, 0), (0, 2), (0, 0)]) == (1, 2)
+    said = lambda when, who: {"createdAt": f"2026-01-0{when}T00:00:00Z", "author": who and {"login": who}}
+    asked = lambda closed, *replies: {**said(1, "fan"), "closedAt": closed, "comments": {"nodes": list(replies)}}
+    assert reply_hours([asked(None, said(2, None), said(3, "Nourddinak")), asked("2026-01-02T00:00:00Z"), asked(None)],
+                       datetime(2026, 1, 9, tzinfo=timezone.utc)) == 48
     user, repos = fetch()
+    issues = user_issues()
     merged = outside_repos()
     calendar = user["contributionsCollection"]["contributionCalendar"]
     days = [(date.fromisoformat(d["date"]), d["contributionCount"]) for w in calendar["weeks"] for d in w["contributionDays"]]
@@ -445,6 +492,8 @@ def main():
                              len(merged)),
         "streak": streak_card(days),
         "best-day": best_day_card(days),
+        "solved": solved_card(issues),
+        "reply": reply_card(issues),
         "stars": stars_card(latest_stars(history["new-stars"]["people"])),
         **vote_cards(votes()),
         "shipped": shipped(repos),
