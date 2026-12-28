@@ -61,13 +61,23 @@ def fetch():
     data = graphql(f"""{{user(login:"{USER}"){{
       contributionsCollection{{contributionCalendar{{totalContributions
         weeks{{contributionDays{{date weekday contributionCount}}}}}}}}
-      pullRequests(states:MERGED,first:100,orderBy:{{field:CREATED_AT,direction:DESC}}){{
-        nodes{{repository{{nameWithOwner url stargazerCount isPrivate owner{{login}}}}}}}}
       repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){{nodes{{stargazerCount
         languages(first:20){{edges{{size node{{name color}}}}}}}}}}}}
-      merged:search(type:ISSUE,query:"is:pr is:merged is:public author:{USER} -user:{USER}"){{issueCount}}
       {repos}}}""")
-    return data["user"], data["merged"]["issueCount"], {repo: data[f"r{i}"] for i, repo in enumerate(REPOS)}
+    return data["user"], {repo: data[f"r{i}"] for i, repo in enumerate(REPOS)}
+
+
+def outside_repos():
+    """The public repo of every pull request merged outside this account. Search shows the workflow none of them."""
+    repos, after = [], ""
+    while True:
+        page = graphql(f"""{{user(login:"{USER}"){{pullRequests(states:MERGED,first:100{after},orderBy:{{field:CREATED_AT,direction:DESC}}){{
+          pageInfo{{hasNextPage endCursor}} nodes{{repository{{nameWithOwner url stargazerCount isPrivate owner{{login}}}}}}}}}}}}""")
+        page = page["user"]["pullRequests"]
+        repos += [pr["repository"] for pr in page["nodes"]]
+        if not page["pageInfo"]["hasNextPage"]:
+            return [r for r in repos if not r["isPrivate"] and r["owner"]["login"].lower() != USER]
+        after = f',after:"{page["pageInfo"]["endCursor"]}"'
 
 
 def new_stars(saved):
@@ -425,12 +435,6 @@ def languages(nodes):
                f'<g clip-path="url(#bar)"><rect x="24" y="66" width="362" height="16" fill="#3a3c44"/>{"".join(bar)}</g>{"".join(rows)}')
 
 
-def outside_projects(prs):
-    repos = {r["nameWithOwner"]: r for r in (pr["repository"] for pr in prs)
-             if not r["isPrivate"] and r["owner"]["login"].lower() != USER}
-    return sorted(repos.values(), key=lambda r: -r["stargazerCount"])[:5]
-
-
 def project_links(repos):
     return ", ".join(f'<a href="{r["url"]}">{r["nameWithOwner"]}</a>' for r in repos)
 
@@ -445,7 +449,8 @@ def fill(readme, key, text):
 def main():
     assert [level(n) for n in (0, 1, 3, 7, 16)] == [0, 1, 2, 3, 4]
     assert streaks([(0, 1), (0, 1), (0, 0), (0, 2), (0, 0)]) == (1, 2)
-    user, merged, repos = fetch()
+    user, repos = fetch()
+    merged = outside_repos()
     calendar = user["contributionsCollection"]["contributionCalendar"]
     days = [(date.fromisoformat(d["date"]), d["contributionCount"]) for w in calendar["weeks"] for d in w["contributionDays"]]
     history = {
@@ -454,13 +459,13 @@ def main():
         "new-stars": new_stars(saved("new-stars")),
     }
     rated = ratings()
-    projects = outside_projects(user["pullRequests"]["nodes"])
+    projects = sorted({r["nameWithOwner"]: r for r in merged}.values(), key=lambda r: -r["stargazerCount"])[:5]
     files = {
         "hero": hero(sum(map(downloads, repos.values()))),
         "BandLock": bandlock(repos["BandLock"], history["BandLock-stars"]),
         "activity": activity(calendar,
                              sum(r["stargazerCount"] for r in user["repositories"]["nodes"]),
-                             merged),
+                             len(merged)),
         "downloads": downloads_chart(history["BandLock-downloads"]),
         "streak": streak_card(days),
         "best-day": best_day_card(days),
