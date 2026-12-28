@@ -17,8 +17,6 @@
 
 <a href="https://github.com/nourddinak/BandLock"><img src="assets/BandLock.svg" width="100%" alt="BandLock: lock your Android phone to fast Wi-Fi, network by network. No root."></a>
 
-<a href="https://github.com/nourddinak/BandLock/releases/latest"><img src="assets/downloads.svg" width="100%" alt="BandLock downloads over time"></a>
-
 <p align="center">
 <a href="https://github.com/nourddinak/sonixy"><img src="assets/sonixy.svg" width="410" alt="Sonixy: download music and play it offline, with synced lyrics."></a>
 <a href="https://play.google.com/store/apps/details?id=com.openapps.playpresence"><img src="assets/playpresence.svg" width="410" alt="PlayPresence: show what you're listening to, live, anywhere."></a>
@@ -60,7 +58,7 @@
 <img src="assets/languages.svg" width="410" alt="The languages in my public code">
 </p>
 
-<p align="center">My code is in <!--merges--><a href="https://github.com/timschneeb/awesome-shizuku">timschneeb/awesome-shizuku</a>, <a href="https://github.com/mxsm/rocketmq-rust">mxsm/rocketmq-rust</a>, <a href="https://github.com/lrvx/lrvx">lrvx/lrvx</a>, <a href="https://github.com/argon-lab/argon">argon-lab/argon</a>, <a href="https://github.com/Chrilleweb/dotenv-diff">Chrilleweb/dotenv-diff</a><!--/merges--></p>
+<p align="center">My code is in <!--merges--><a href="https://github.com/timschneeb/awesome-shizuku">timschneeb/awesome-shizuku</a>, <a href="https://github.com/mxsm/rocketmq-rust">mxsm/rocketmq-rust</a>, <a href="https://github.com/lrvx/lrvx">lrvx/lrvx</a>, <a href="https://github.com/olerast67/voice-teleprompter-android">olerast67/voice-teleprompter-android</a>, <a href="https://github.com/argon-lab/argon">argon-lab/argon</a><!--/merges--></p>
 
 <h2 align="center">What I build with</h2>
 

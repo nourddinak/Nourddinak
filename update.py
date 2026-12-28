@@ -8,7 +8,7 @@ import json
 import os
 import re
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 USER = "nourddinak"
@@ -328,28 +328,6 @@ def log_today(name, count):
     return {**saved(name), datetime.now(timezone.utc).date().isoformat(): count}
 
 
-def downloads_chart(history):
-    points = sorted((date.fromisoformat(day), count) for day, count in history.items())
-    (first, low), (last, count) = points[0], points[-1]
-    days = (last - first).days
-    top = max(n for _, n in points)
-    bottom = min(n for _, n in points)
-    xy = [(360 + 410 * ((d - first).days / days if days else 0), 172 - 96 * ((n - bottom) / (top - bottom) if top > bottom else 0)) for d, n in points]
-    line = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in xy)
-    week = [n for d, n in points if d <= last - timedelta(days=7)]
-    big = f"{count - (week[-1] if week else low):+,}" if days else "Day 1"
-    small = "in the last 7 days" if week else f"since {short(first)}" if days else f"counting from {short(first)}"
-    x, y = xy[-1]
-    dates = f'<text x="360" y="214" font-size="21">{short(first)}</text>' + (
-        f'<text x="770" y="214" font-size="21" text-anchor="end">{short(last)}</text>' if days > 1 else "")
-    return svg(830, 244, f"BandLock downloads: {count:,}. {big} {small}.", f"""{glow('#2f7bff', 700, 0, 420, .35)}
-<linearGradient id="area" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="70" y2="182"><stop stop-color="#4d90ff" stop-opacity=".4"/><stop offset="1" stop-color="#4d90ff" stop-opacity="0"/></linearGradient>
-<text x="44" y="66" font-size="22">BandLock downloads</text>
-<text class="b" x="42" y="134" font-size="60" letter-spacing="-2">{big}</text><text class="b" x="44" y="178" font-size="22" style="fill:#7fb0ff">{small}</text>
-<path d="M360 182H770" stroke="#fff" stroke-opacity=".12"/><path d="{line}V182H360z" fill="url(#area)"/>
-<path d="{line}" fill="none" stroke="#7fb0ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="#fff"/>{dates}""")
-
-
 def avatar(url):
     """GitHub blocks outside images inside a card, so build the picture in."""
     try:
@@ -454,7 +432,6 @@ def main():
     calendar = user["contributionsCollection"]["contributionCalendar"]
     days = [(date.fromisoformat(d["date"]), d["contributionCount"]) for w in calendar["weeks"] for d in w["contributionDays"]]
     history = {
-        "BandLock-downloads": log_today("BandLock-downloads", downloads(repos["BandLock"])),
         "BandLock-stars": log_today("BandLock-stars", repos["BandLock"]["stargazerCount"]),
         "new-stars": new_stars(saved("new-stars")),
     }
@@ -466,7 +443,6 @@ def main():
         "activity": activity(calendar,
                              sum(r["stargazerCount"] for r in user["repositories"]["nodes"]),
                              len(merged)),
-        "downloads": downloads_chart(history["BandLock-downloads"]),
         "streak": streak_card(days),
         "best-day": best_day_card(days),
         "stars": stars_card(latest_stars(history["new-stars"]["people"])),
