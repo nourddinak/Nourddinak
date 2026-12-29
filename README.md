@@ -60,7 +60,7 @@
 <img src="assets/languages.svg" width="410" alt="The languages in my public code">
 </p>
 
-<p align="center">My code is in <!--merges--><a href="https://github.com/timschneeb/awesome-shizuku">timschneeb/awesome-shizuku</a>, <a href="https://github.com/fournarin/claymation">fournarin/claymation</a>, <a href="https://github.com/mxsm/rocketmq-rust">mxsm/rocketmq-rust</a>, <a href="https://github.com/nickprotop/ConsoleEx">nickprotop/ConsoleEx</a>, <a href="https://github.com/wuisabel-gif/MemWhale">wuisabel-gif/MemWhale</a><!--/merges--></p>
+<p align="center">My code is in <!--merges--><a href="https://github.com/timschneeb/awesome-shizuku">timschneeb/awesome-shizuku</a>, <a href="https://github.com/fournarin/claymation">fournarin/claymation</a>, <a href="https://github.com/mxsm/rocketmq-rust">mxsm/rocketmq-rust</a>, <a href="https://github.com/nickprotop/ConsoleEx">nickprotop/ConsoleEx</a>, <a href="https://github.com/DresdenGman/EPSILON-trading-simulator">DresdenGman/EPSILON-trading-simulator</a><!--/merges--></p>
 
 <h2 align="center">What I build with</h2>
 
