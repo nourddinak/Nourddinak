@@ -60,7 +60,7 @@
 <img src="assets/languages.svg" width="410" alt="The languages in my public code">
 </p>
 
-<p align="center">My code is in <!--merges--><a href="https://github.com/timschneeb/awesome-shizuku">timschneeb/awesome-shizuku</a>, <a href="https://github.com/fournarin/claymation">fournarin/claymation</a>, <a href="https://github.com/mxsm/rocketmq-rust">mxsm/rocketmq-rust</a>, <a href="https://github.com/OpenIdentityPlatform/OpenAM">OpenIdentityPlatform/OpenAM</a>, <a href="https://github.com/nickprotop/ConsoleEx">nickprotop/ConsoleEx</a><!--/merges--></p>
+<p align="center">My code is in <!--merges--><a href="https://github.com/timschneeb/awesome-shizuku">timschneeb/awesome-shizuku</a>, <a href="https://github.com/fournarin/claymation">fournarin/claymation</a>, <a href="https://github.com/mxsm/rocketmq-rust">mxsm/rocketmq-rust</a>, <a href="https://github.com/OpenIdentityPlatform/OpenAM">OpenIdentityPlatform/OpenAM</a>, <a href="https://github.com/stackshy/cloudemu">stackshy/cloudemu</a><!--/merges--></p>
 
 <h2 align="center">What I build with</h2>
 
